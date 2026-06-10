@@ -1,0 +1,22 @@
+body {
+    width: 300px;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    cursor: pointer;
+}
+
+#output {
+    margin-top: 15px;
+    border: 1px solid #ddd;
+    padding: 10px;
+    min-height: 80px;
+}

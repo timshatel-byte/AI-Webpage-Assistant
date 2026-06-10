@@ -1,0 +1,1 @@
+console.log("AI Webpage Assistant started");
