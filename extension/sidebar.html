@@ -8,33 +8,33 @@
 
 <body>
 
-    <h2>AI Webpage Assistant</h2>
+    <div class="header">
+        <h2>AI Assistant</h2>
+        <button id="newChatBtn">+</button>
+    </div>
 
     <button id="summarizeBtn">
         Summarize Page
     </button>
 
-    <hr>
+    <div id="output"></div>
 
-    <input
-        type="text"
-        id="questionInput"
-        placeholder="Ask about this page..."
-    >
+    <div class="input-row">
 
-    <button id="askBtn">
-        Ask
-    </button>
-<button id="newChatBtn">
-    New Chat
-</button>
+        <input
+            type="text"
+            id="questionInput"
+            placeholder="Ask about this page..."
+        >
 
-<div id="output"></div>
-    <div id="output">
+        <button id="askBtn">Send</button>
+
     </div>
 
     <script src="sidebar.js"></script>
 
 </body>
+
+
 
 </html>
