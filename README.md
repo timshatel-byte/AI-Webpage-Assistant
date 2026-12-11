@@ -1,143 +1,36 @@
 # AI Webpage Assistant
 
-AI Webpage Assistant is a Chrome Extension that allows users to interact with any webpage using a locally hosted Large Language Model (LLM) through Ollama.
+Summarize an open webpage or ask questions about it from Chrome, using a local Ollama model. This is a Manifest V3 extension with a separate Node.js backend, not a hosted service or Chrome Web Store release.
 
-Instead of manually reading long articles, users can summarize webpages, ask questions about page content, and maintain page-specific conversations directly inside a sidebar.
+## What it does
 
-## Features
-
-* AI-powered webpage summarization
-* Ask questions about webpage content
-* Context-aware conversations
-* Persistent chat history
-* Separate memory for each webpage
-* Local AI processing using Ollama
-* Chrome Extension sidebar interface
-* Node.js and Express backend
-* Privacy-friendly (data stays on your machine)
-
-## Tech Stack
-
-### Frontend
-
-* HTML
-* CSS
-* JavaScript
-* Chrome Extensions Manifest V3
-
-### Backend
-
-* Node.js
-* Express.js
-
-### AI
-
-* Ollama
-* Llama 3.2 (3B)
-
-### Storage
-
-* Chrome Storage API
-
-## Project Structure
+- Captures page text and sends it to the local API when you choose **Summarize** or **Ask**.
+- Uses **Llama 3.2 3B** in Ollama to answer with page context. The backend passes up to 5,000 characters of cleaned text to the model.
+- Keeps conversations per URL in Chrome’s local extension storage. Use **New Chat** to clear the current page’s conversation.
 
 ```text
-AI-Webpage-Assistant
-│
-├── backend
-│   ├── services
-│   ├── server.js
-│   ├── package.json
-│
-├── extension
-│   ├── sidebar.html
-│   ├── sidebar.js
-│   ├── content.js
-│   ├── background.js
-│   ├── manifest.json
-│
-└── README.md
+Chrome extension → Express API on port 3000 → Ollama on localhost:11434
 ```
 
-## How It Works
+## Run locally
 
-1. User opens a webpage.
-2. The extension injects a sidebar.
-3. Webpage content is extracted using a content script.
-4. Content is sent to the Node.js backend.
-5. The backend communicates with Ollama.
-6. The AI generates summaries and answers.
-7. Conversations are stored using Chrome Storage API.
+Install Chrome, [Ollama](https://ollama.com/), and Node.js 24. Start Ollama and use a terminal from this repository:
 
-## Installation
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/timshatel-byte/AI-Webpage-Assistant.git
-cd AI-Webpage-Assistant
-```
-
-### 2. Install Backend Dependencies
-
-```bash
+```sh
+ollama pull llama3.2:3b
 cd backend
-npm install
-```
-
-### 3. Start Ollama
-
-Make sure Ollama is installed and running.
-
-Example:
-
-```bash
-ollama run llama3.2:3b
-```
-
-### 4. Start Backend Server
-
-```bash
+npm ci
 node server.js
 ```
 
-Backend runs on:
+Open `http://localhost:3000/health` to check that the API is reachable. In Chrome, open `chrome://extensions`, turn on **Developer mode**, select **Load unpacked**, and choose the [extension](extension/) folder. Refresh a normal article page and open the extension from the toolbar.
 
-```text
-http://localhost:3000
-```
+## Source and limitations
 
-### 5. Load Extension
+| Path | Role |
+| --- | --- |
+| [extension](extension/) | Browser UI, page extraction and local chat storage |
+| [backend/server.js](backend/server.js) | Health, summary and question endpoints |
+| [backend/services/ollamaService.js](backend/services/ollamaService.js) | Local Ollama connection and model selection |
 
-1. Open Chrome
-2. Go to chrome://extensions
-3. Enable Developer Mode
-4. Click "Load unpacked"
-5. Select the extension folder
-
-## Current Features
-
-* Summarize webpage content
-* Ask questions about a webpage
-* Context-aware AI responses
-* Persistent conversations
-* Page-specific memory
-* New Chat functionality
-* Sidebar interface
-
-## Future Improvements
-
-* Dark Mode UI
-* Collapsible Sidebar
-* Explain Selected Text
-* Export Conversations
-* Multi-model Support
-* AI Writing Assistance
-* Translation Features
-
-## Author
-
-Suraj Singh
-
-GitHub:
-https://github.com/timshatel-byte
+This prototype requests access to all websites and stores page-specific chat locally. Use it in a test browser profile on non-sensitive pages. The backend currently has no sign-in and permits cross-origin requests; keep it firewalled and do not expose port 3000 beyond your own machine. The extension renders response markup and is not hardened for untrusted pages. Answers may omit content or be wrong, and Chrome does not allow content scripts on some internal pages.
